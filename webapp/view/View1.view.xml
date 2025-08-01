@@ -1,0 +1,42 @@
+<mvc:View controllerName="crudv2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="page" title="{i18n>title}">
+        <VBox class="sapUiSmallMargin">
+             <Label text="ID" />
+            <Input id="PIdInput" />
+
+            <Label text="Name" />
+            <Input id="PNameInput" /> 
+        </VBox>
+             <Button id="btn1" text="Post" press="onCreatePost" ></Button>
+       
+        <Table id="ProductTable"
+               items="{/Products}"
+               mode="SingleSelectMaster"
+               busyIndicatorDelay="0"
+               growing="true"
+               growingScrollToLoad="true">
+
+            <columns>
+                <Column>
+                    <Text text="ProductID" />
+                </Column>
+                <Column>
+                    <Text text="ProductName" />
+                </Column>
+            </columns>
+
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{ProductID}" />
+                        <Text text="{ProductName}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+    </Page>
+</mvc:View>
